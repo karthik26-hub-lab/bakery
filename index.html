@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Crust &amp; Cardamom - Tradition Baked to Perfection</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#cca830",
+                        "secondary": "#506354",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#f9ddce",
+                        "surface-container-low": "#fff1e7",
+                        "inverse-on-surface": "#fceee4",
+                        "on-primary-fixed": "#27180f",
+                        "surface-tint": "#6f5a4f",
+                        "surface-container-highest": "#eee0d6",
+                        "on-tertiary-fixed": "#241a00",
+                        "primary": "#0c0301",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#d3e8d5",
+                        "on-surface-variant": "#4f4540",
+                        "inverse-primary": "#dcc1b3",
+                        "on-surface": "#211a14",
+                        "tertiary": "#735c00",
+                        "on-primary-fixed-variant": "#564338",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fff8f5",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#211a14",
+                        "outline": "#81756f",
+                        "outline-variant": "#d2c4bd",
+                        "surface-container": "#faebe1",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#4f3e00",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#0e1f13",
+                        "on-secondary-container": "#546758",
+                        "surface-dim": "#e5d8ce",
+                        "on-primary-container": "#998175",
+                        "inverse-surface": "#372f28",
+                        "primary-container": "#2a1b12",
+                        "on-secondary-fixed-variant": "#394b3d",
+                        "secondary-container": "#d0e5d2",
+                        "tertiary-fixed": "#ffe088",
+                        "background": "#fff8f5",
+                        "surface-container-high": "#f4e6db",
+                        "surface": "#fff8f5",
+                        "secondary-fixed-dim": "#b7ccb9",
+                        "surface-variant": "#eee0d6",
+                        "primary-fixed-dim": "#dcc1b3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "sm": "12px",
+                        "lg": "48px",
+                        "xl": "80px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Styles for Interactive Elements & Specific Guidance */
+        body {
+            background-color: #FAF9F6; /* Fallback before Tailwind kicks in completely */
+        }
+        
+        .glass-nav {
+            transition: all 0.3s ease;
+        }
+        .glass-nav.scrolled {
+            background-color: rgba(250, 249, 246, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(42, 27, 18, 0.05);
+        }
+
+        .heritage-card {
+            border: 1px solid rgba(42, 27, 18, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .heritage-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(42, 27, 18, 0.08);
+        }
+
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .accordion-content.open {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+
+        .drawer-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .drawer-content {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .drawer-content.open {
+            transform: translateX(0);
+        }
+        
+        /* Subtle pattern overlay for sections */
+        .bg-pattern {
+            background-image: radial-gradient(rgba(42, 27, 18, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-x-hidden selection:bg-tertiary-container selection:text-on-tertiary-container">
+<!-- Top Navigation (Shared Component Integration) -->
+<header class="fixed top-0 w-full z-50 glass-nav py-4 px-margin-mobile md:px-lg transition-all duration-300" id="main-nav">
+<div class="max-w-container-max mx-auto flex justify-between items-center">
+<!-- Brand -->
+<a class="font-headline-sm text-headline-sm font-semibold text-primary dark:text-primary-fixed tracking-tight" href="#">
+                The Crust &amp; Cardamom
+            </a>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#story">Our Story</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#menu">Menu</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#gifting">Gifting</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#faqs">FAQs</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button aria-label="Toggle Dark Mode" class="text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined text-[24px]">dark_mode</span>
+</button>
+<button aria-label="Open Cart" class="relative text-on-surface-variant hover:text-primary transition-colors p-2" id="cart-btn">
+<span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-tertiary-container rounded-full"></span>
+</button>
+<button aria-label="Menu" class="md:hidden text-on-surface-variant p-2">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Slide-in Cart Drawer -->
+<div class="fixed inset-0 bg-primary-container/40 z-[60] drawer-overlay backdrop-blur-sm" id="cart-drawer-overlay"></div>
+<div class="fixed top-0 right-0 h-full w-full max-w-md bg-surface z-[70] shadow-2xl drawer-content flex flex-col border-l border-outline-variant/30" id="cart-drawer">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-low">
+<h2 class="font-headline-md text-headline-md text-primary">Your Cart</h2>
+<button class="text-on-surface-variant hover:text-primary p-2" id="close-cart-btn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 p-6 overflow-y-auto flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[64px] mb-4 opacity-50">shopping_bag</span>
+<p class="font-body-md text-body-md">Your cart is feeling light.</p>
+</div>
+<div class="p-6 border-t border-outline-variant/30 bg-surface-container-low">
+<button class="w-full bg-primary-container text-on-primary py-3 px-6 rounded-lg font-label-md text-label-md hover:bg-on-surface transition-colors flex justify-center items-center gap-2">
+                Checkout
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="pt-24 md:pt-32">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-lg mb-xl relative">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center min-h-[70vh]">
+<!-- Text Content -->
+<div class="lg:col-span-5 order-2 lg:order-1 z-10 flex flex-col justify-center py-12 lg:py-0">
+<div class="inline-flex items-center gap-2 mb-6">
+<span class="w-8 h-[1px] bg-tertiary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Chennai, India</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary mb-6 leading-tight">
+                        Tradition Baked to <i class="text-secondary font-serif italic">Perfection.</i>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-md">
+                        Artisanal goods blending the warmth of a high-end Indian bakery with modern minimalist precision. Every bite is a curated experience.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<a class="bg-primary-container text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-on-surface transition-all duration-300 shadow-sm" href="#menu">
+                            Explore Menu
+                        </a>
+<a class="border border-outline-variant text-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-surface-container transition-all duration-300" href="#story">
+                            Our Heritage
+                        </a>
+</div>
+</div>
+<!-- Image Content (Bento-style layout touch) -->
+<div class="lg:col-span-7 order-1 lg:order-2 relative h-[50vh] lg:h-full min-h-[400px]">
+<!-- Main Hero Image -->
+<div class="absolute inset-0 md:inset-4 lg:inset-8 bg-surface-container-high rounded-xl overflow-hidden heritage-card z-0">
+<img alt="A high-end, professionally photographed close-up of a golden-brown flaky croissant on a minimalist ceramic plate. Natural soft lighting, cream background, elegant food styling, premium bakery aesthetic. Warm and inviting." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjNhIvveSvllB665orrzMAGhn3PvAPALxhz0ePAWNFmJ2dxuFBg5B3DygJQc94mK7IVHsEXwQD4KTXptxra0rN5sa1Z7Fl-Suuxf1J0gA1lh7z9s6BrGRGlXjg92YXtFC1toV6bG0d-pt0GJESP58BaqGFsQ_w6UR071qK9BJgY-9gS2ANIHyPWY3r1VPUA0H7UEuLvaG2AspL4nqwFJltzg5hi3Wa7uhi6TnumUPSNNBt064BB3J-x5N2xF-kADxaUmBbce4cpXs"/>
+</div>
+<!-- Floating Accent Element -->
+<div class="absolute -bottom-6 -left-6 md:bottom-8 md:left-0 bg-surface p-6 rounded-lg shadow-xl z-20 max-w-[200px] border border-outline-variant/20 hidden md:block backdrop-blur-md bg-white/90">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-tertiary-container" data-weight="fill">star</span>
+<span class="font-label-md text-label-md font-bold text-primary">Daily Fresh</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Baked in small batches every morning.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Section -->
+<section class="bg-surface-container-low py-xl bg-pattern relative" id="menu">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg md:text-headline-lg text-headline-lg-mobile text-primary mb-4">Curated Offerings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Experience our contemporary heritage through a selection of signature bakes and festive delights.</p>
+</div>
+<!-- Menu Tabs (Static visual representation) -->
+<div class="flex justify-center mb-12 overflow-x-auto pb-4 hide-scrollbar">
+<div class="flex gap-2 p-1 bg-surface-variant rounded-lg border border-outline-variant/30">
+<button class="px-6 py-2 rounded-md bg-surface text-primary font-label-md text-label-md shadow-sm transition-all">Signature Bakes</button>
+<button class="px-6 py-2 rounded-md text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all">Savory Delights</button>
+<button class="px-6 py-2 rounded-md text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all">Festive Sweets</button>
+</div>
+</div>
+<!-- Product Grid (Bento inspired) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Product 1 -->
+<div class="heritage-card bg-surface rounded-lg overflow-hidden group cursor-pointer flex flex-col">
+<div class="relative h-64 overflow-hidden bg-surface-container">
+<img alt="A premium, gourmet Ghee Filter Coffee Cake on a marble surface. Elegant presentation with soft lighting. High-end Indian bakery style. Photography, 4k." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEQW1y_r6TMHr7-cZYgNBySptfRvRc3fYzdat-Pn6GH163jcw6yQzOavaj33QGf0kVrbHRIL29R1z7TUJlrVKxn1CPEjBxEat2Qn5yUf4TuIFMcTNmYeAfRj0egAqH6TEb5oAp4knc7A-3u1NKjFnjfypunSy2iTDKsh_PvucPxoEOogjm6bCFPn0gHgIEiAoV2Sh8Z9AtmtdsOJn3qGdOu0fbLkQqc9G0r9fZ8x06OF9QaTsAoy0bH2k81IindbshixrxbOUMVAk"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-primary">₹450</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Ghee Filter Coffee Cake</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-4">A rich fusion of classic sponge infused with aromatic South Indian filter decoction.</p>
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md group-hover:text-tertiary-container transition-colors">
+                                Add to Cart <span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="heritage-card bg-surface rounded-lg overflow-hidden group cursor-pointer flex flex-col">
+<div class="relative h-64 overflow-hidden bg-surface-container">
+<img alt="Authentic Iyengar Veg Puff, golden flaky pastry, served on a rustic wooden board. Minimalist, premium food photography. Clean background." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJLQl6wILY4azyQsuhhYYPHEgdcrZFCC8G9RCxxtZQDg_1fkXfQDgLQ5w9OGNWizUFVdFJ7mbPMMdDDvEkk5ZxrkN84yqenT509PjH_jAOTIKFd79IhhbbDyDMxo6jmHOYwbgESc30zW2M59tWf0kBr_Aa6V5kMaVVxYbjQfVbJWwsDyHKqTgV2IGYmqBHS-PylmXcKOD0-uZghd3giZPUcGkmEO9YhiW-6wtacpKLUck7KTsREIK5YEfNtdt0_v52EKcZ7OnDHos"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-primary">₹80</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Iyengar Veg Puff</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-4">Flaky, golden pastry encasing a spiced, savory vegetable filling. A nostalgic classic.</p>
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md group-hover:text-tertiary-container transition-colors">
+                                Add to Cart <span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="heritage-card bg-surface rounded-lg overflow-hidden group cursor-pointer flex flex-col">
+<div class="relative h-64 overflow-hidden bg-surface-container">
+<img alt="Cardamom Butter Rusk neatly stacked in a glass jar or on a linen cloth. Warm lighting, earthy tones, premium minimalist aesthetic." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-kLosOiGmN5nDg6xNOp9R2GpskLYkNDsOFFZnIilEljEwMfDZDRthnO1e8f52GxCujRaOJoChyGXZRw6gBM1pWg_CcB0GdujUi0at3ZzcxAeoHb3YOIH9JsTfLEgipkijvsx_2iaZW2iuLA7ffCjBhZ_uSJsulTpM2bRFixKCI-hdUc4bpahq3OvxfvZkLnZndniiDqpXZZt-TuVxGeW77xnQvuUAtd0Lw53uWdcXXURL1kLCfgiY6mc4aHmyMGLmKesGwd3Go1E"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-primary">₹120</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Cardamom Butter Rusk</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-4">Twice-baked to perfection, enriched with butter and the subtle warmth of green cardamom.</p>
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md group-hover:text-tertiary-container transition-colors">
+                                Add to Cart <span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component Integration) -->
+<footer class="bg-surface-container dark:bg-primary-container w-full py-xl mt-xl border-t border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-lg max-w-container-max mx-auto">
+<div class="md:col-span-1 mb-8 md:mb-0">
+<a class="font-headline-md text-headline-md text-primary dark:text-primary-fixed block mb-4" href="#">
+                    The Crust &amp; Cardamom
+                </a>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Crafting contemporary heritage through artisanal baking.</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 The Crust &amp; Cardamom. Crafted with tradition in Chennai.</p>
+</div>
+<div class="md:col-span-1 mb-8 md:mb-0">
+<h4 class="font-label-md text-label-md text-primary mb-4 font-bold">Visit Us</h4>
+<address class="font-body-md text-body-md text-on-surface-variant not-italic flex flex-col gap-2">
+<span>124 Heritage Lane</span>
+<span>Nungambakkam, Chennai</span>
+<span>Tamil Nadu 600034</span>
+</address>
+</div>
+<div class="md:col-span-1 mb-8 md:mb-0">
+<h4 class="font-label-md text-label-md text-primary mb-4 font-bold">Hours</h4>
+<ul class="font-body-md text-body-md text-on-surface-variant flex flex-col gap-2">
+<li>Mon - Fri: 8am - 8pm</li>
+<li>Sat - Sun: 9am - 9pm</li>
+</ul>
+</div>
+<div class="md:col-span-1">
+<h4 class="font-label-md text-label-md text-primary mb-4 font-bold">Connect</h4>
+<ul class="flex flex-col gap-3">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary dark:text-on-primary-fixed-variant dark:hover:text-primary-fixed transition-all duration-200 hover:underline decoration-primary underline-offset-4" href="#">Instagram</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary dark:text-on-primary-fixed-variant dark:hover:text-primary-fixed transition-all duration-200 hover:underline decoration-primary underline-offset-4" href="#">Facebook</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary dark:text-on-primary-fixed-variant dark:hover:text-primary-fixed transition-all duration-200 hover:underline decoration-primary underline-offset-4" href="#">Privacy Policy</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary dark:text-on-primary-fixed-variant dark:hover:text-primary-fixed transition-all duration-200 hover:underline decoration-primary underline-offset-4" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- Interactive Scripts -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Glassmorphism Nav Scroll Effect
+            const nav = document.getElementById('main-nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // Cart Drawer Logic
+            const cartBtn = document.getElementById('cart-btn');
+            const closeCartBtn = document.getElementById('close-cart-btn');
+            const cartDrawer = document.getElementById('cart-drawer');
+            const cartOverlay = document.getElementById('cart-drawer-overlay');
+
+            function toggleCart() {
+                cartDrawer.classList.toggle('open');
+                cartOverlay.classList.toggle('open');
+                document.body.style.overflow = cartDrawer.classList.contains('open') ? 'hidden' : '';
+            }
+
+            cartBtn.addEventListener('click', toggleCart);
+            closeCartBtn.addEventListener('click', toggleCart);
+            cartOverlay.addEventListener('click', toggleCart);
+            
+            // Close drawer on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && cartDrawer.classList.contains('open')) {
+                    toggleCart();
+                }
+            });
+        });
+    </script>
+</body></html>
