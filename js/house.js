@@ -180,6 +180,8 @@ export function buildVilla(onModel) {
 
   // Scanned furniture arrives when it has downloaded
   const gltf = new GLTFLoader();
+  // Load embedded textures as images, not fetch(): strict hosts block fetching blob: URLs.
+  gltf.register((parser) => { parser.textureLoader = new THREE.TextureLoader(parser.options.manager); return { name: 'image-textures' }; });
   const place = (file, spots) => gltf.load(`models/${file}.glb`, ({ scene }) => {
     spots.forEach(([x, y, z, turn, size]) => {
       const o = scene.clone();

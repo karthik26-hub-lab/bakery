@@ -412,7 +412,7 @@ form.addEventListener('submit', (e) => {
   const d = new FormData(form);
   const body = `Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nHome: ${d.get('home')}\nDate: ${d.get('date') || 'Any'}\nTime: ${d.get('time') || 'Any'}`;
   location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Viewing: ${d.get('home')}`)}&body=${encodeURIComponent(body)}`;
-  $('#status').textContent = 'Check your email app, then press send there.';
+  $('#status').textContent = `Nothing is sent until you press send in your email app. If it did not open, write to ${CONTACT_EMAIL}.`;
 });
 
 dayEl.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;

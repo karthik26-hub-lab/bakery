@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kadal | Spend a day in a house by the sea</title>
+<meta name="claude:search" content="A scroll-driven 3D real estate website for a fictional house on the Chennai coast. Scrolling builds the house, walks through its rooms from noon to night and flies over the neighbourhood. Visitors can pick a date and hour to see the sunlight, hear a soundscape for each listing and draft a viewing request.">
 <meta name="description" content="Walk through a Chennai house from sunrise to night, then visit in the light you liked.">
 <meta name="theme-color" content="#101a24">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101a24'/%3E%3Cpath d='M5 21h22M9 21v-6h9v6M13 15v-5h14v5z' stroke='%23f2b66d' stroke-width='2' fill='none'/%3E%3C/svg%3E">
@@ -110,6 +111,7 @@
   <div class="solid">
     <section id="homes" class="homes">
       <h2>Homes for sale</h2>
+      <p class="note">Sample listings, shown to demonstrate the site.</p>
       <ul>
         <li>
           <img data-home="villa" alt="Model of Kadal House, a two-storey villa with a pool" width="960" height="640">
@@ -138,13 +140,13 @@
         <p>Come at the hour you liked. The date and time carry over from the sunlight view. The button opens your email app with the details filled in.</p>
       </div>
       <form id="form">
-        <label>Your name <input name="name" autocomplete="name" required></label>
-        <label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Your name <input id="f-name" name="name" autocomplete="name" required></label>
+        <label>Phone <input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
         <label>Home
-          <select name="home"><option>Kadal House</option><option>Courtyard House</option><option>Tower Residence</option></select>
+          <select id="f-home" name="home"><option>Kadal House</option><option>Courtyard House</option><option>Tower Residence</option></select>
         </label>
-        <label>Date <input name="date" type="date"></label>
-        <label>Time <input name="time" type="time"></label>
+        <label>Date <input id="f-date" name="date" type="date"></label>
+        <label>Time <input id="f-time" name="time" type="time"></label>
         <button class="button" type="submit">Write the email</button>
         <p id="status" role="status"></p>
       </form>
@@ -152,5 +154,6 @@
     <footer><p>Kadal, Chennai</p><p class="credit">Sofa model © Wayfair, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, compressed</p><a href="#top">Back to sunrise</a></footer>
   </div>
 </main>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
