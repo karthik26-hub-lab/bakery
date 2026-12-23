@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadal | Spend a day in a house by the sea</title>
+<meta name="description" content="Walk through a Chennai house from sunrise to night, then visit in the light you liked.">
+<meta name="theme-color" content="#101a24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101a24'/%3E%3Cpath d='M5 21h22M9 21v-6h9v6M13 15v-5h14v5z' stroke='%23f2b66d' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#homes">Skip the walkthrough</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Kadal, back to top"><span lang="ta">கடல்</span> Kadal</a>
+  <p class="clock" aria-hidden="true"><span id="time">06:10</span></p>
+  <nav aria-label="Main">
+    <button type="button" data-sound="sea" aria-pressed="false">Hear the sea</button>
+    <a href="#study">Sunlight</a>
+    <a href="#homes">Homes</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div id="journey">
+    <section class="chapter hero">
+      <div class="copy">
+        <h1><span class="line">Spend a day here</span> <span class="line">before you visit</span></h1>
+        <p><span lang="ta">கடல்</span>, kadal, is Tamil for sea. <span id="greeting">This house faces it.</span></p>
+      </div>
+    </section>
+    <section class="chapter">
+      <div class="copy">
+        <h2><span class="line">First there is</span> <span class="line">only sand</span></h2>
+        <p>Keep scrolling. The house goes up in building order: slab, columns, walls, roof, then the things you would bring with you.</p>
+      </div>
+    </section>
+    <section class="chapter right">
+      <div class="copy">
+        <h2><span class="line">Six columns</span> <span class="line">hold the view</span></h2>
+        <p>The upper floor rests on steel as thick as your wrist, so the side facing the water can be glass from end to end.</p>
+      </div>
+    </section>
+    <section class="chapter">
+      <div class="copy">
+        <h2><span class="line">Shade by</span> <span class="line">high noon</span></h2>
+        <p>The bedrooms reach out over the terrace. At the hottest hour you can still eat outside without squinting.</p>
+      </div>
+    </section>
+    <section class="chapter right">
+      <div class="copy">
+        <h2><span class="line">Leave your</span> <span class="line">sandals here</span></h2>
+        <p>Stone underfoot, Athangudi tile where you cook, and an oonjal by the window for whoever gets there first.</p>
+      </div>
+    </section>
+    <section class="chapter">
+      <div class="copy">
+        <h2><span class="line">The far wall</span> <span class="line">is the sea</span></h2>
+        <p>The sun sets behind the house. In here you notice it as the water turning pink.</p>
+      </div>
+    </section>
+    <section class="chapter">
+      <div class="copy">
+        <h2><span class="line">Then the</span> <span class="line">lamps answer</span></h2>
+        <p>After nine the pool is the brightest thing outside, and the surf is louder than the road.</p>
+      </div>
+    </section>
+    <section class="chapter">
+      <div class="copy">
+        <h2><span class="line">Breakfast is</span> <span class="line">down the beach</span></h2>
+        <p>Walk north with the water on your right. The boats are already in by the time the café opens.</p>
+      </div>
+    </section>
+    <section class="chapter right">
+      <div class="copy">
+        <h2><span class="line">School before</span> <span class="line">the traffic</span></h2>
+        <p>Same road for the school run and the office. One stop, then keep going.</p>
+      </div>
+    </section>
+    <section class="chapter study" id="study">
+      <div class="copy">
+        <h2><span class="line">Now pick</span> <span class="line">your own hour</span></h2>
+        <p>The sun here is calculated for this shoreline, on any date you choose.</p>
+        <div class="controls">
+          <label>Date <input id="day" type="date" required></label>
+          <label>Time <output id="hour" for="minute"></output>
+            <input id="minute" type="range" min="300" max="1260" step="5" value="450"></label>
+        </div>
+        <dl id="light" aria-live="polite">
+          <div><dt>Sun by the sofa</dt><dd data-spot="sofa"></dd></div>
+          <div><dt>Sun on the pool</dt><dd data-spot="pool"></dd></div>
+        </dl>
+        <a class="button" id="visit" href="#enquire">Visit in this light</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="pins" aria-label="Nearby places">
+    <p class="pin" data-chapter="7" data-at="62,6.2,13"><b>Café</b> 4 min on foot</p>
+    <p class="pin" data-chapter="7" data-at="92,2.4,26"><b>Fishing boats</b> 6 min on foot</p>
+    <p class="pin" data-chapter="8" data-at="150,8.2,-94"><b>School</b> 9 min by car</p>
+    <p class="pin" data-chapter="8" data-at="226,40,-185"><b>IT corridor</b> 22 min by car</p>
+  </div>
+
+  <div class="solid">
+    <section id="homes" class="homes">
+      <h2>Homes for sale</h2>
+      <ul>
+        <li>
+          <img data-home="villa" alt="Model of Kadal House, a two-storey villa with a pool" width="960" height="640">
+          <div><h3>Kadal House</h3><p>Muttukadu, East Coast Road</p></div>
+          <dl><div><dt>Bedrooms</dt><dd>4</dd></div><div><dt>Built area</dt><dd>5,200 sq ft</dd></div><div><dt>Price</dt><dd>On request</dd></div></dl>
+          <div class="acts"><button type="button" data-sound="sea" aria-pressed="false">Hear the surf</button> <a href="#enquire" data-pick="Kadal House">Ask about Kadal House</a></div>
+        </li>
+        <li>
+          <img data-home="court" alt="Model of a single-storey house built around a courtyard" width="960" height="640">
+          <div><h3>Courtyard House</h3><p>Kotturpuram</p></div>
+          <dl><div><dt>Bedrooms</dt><dd>3</dd></div><div><dt>Built area</dt><dd>3,600 sq ft</dd></div><div><dt>Price</dt><dd>On request</dd></div></dl>
+          <div class="acts"><button type="button" data-sound="court" aria-pressed="false">Hear the courtyard</button> <a href="#enquire" data-pick="Courtyard House">Ask about Courtyard House</a></div>
+        </li>
+        <li>
+          <img data-home="tower" alt="Model of a slender apartment tower with deep balconies" width="960" height="640">
+          <div><h3>Tower Residence</h3><p>MRC Nagar</p></div>
+          <dl><div><dt>Bedrooms</dt><dd>3</dd></div><div><dt>Built area</dt><dd>2,900 sq ft</dd></div><div><dt>Price</dt><dd>On request</dd></div></dl>
+          <div class="acts"><button type="button" data-sound="tower" aria-pressed="false">Hear the twelfth floor</button> <a href="#enquire" data-pick="Tower Residence">Ask about Tower Residence</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="enquire" class="enquire">
+      <div>
+        <h2>Arrange a viewing</h2>
+        <p>Come at the hour you liked. The date and time carry over from the sunlight view. The button opens your email app with the details filled in.</p>
+      </div>
+      <form id="form">
+        <label>Your name <input name="name" autocomplete="name" required></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Home
+          <select name="home"><option>Kadal House</option><option>Courtyard House</option><option>Tower Residence</option></select>
+        </label>
+        <label>Date <input name="date" type="date"></label>
+        <label>Time <input name="time" type="time"></label>
+        <button class="button" type="submit">Write the email</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+    <footer><p>Kadal, Chennai</p><p class="credit">Sofa model © Wayfair, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, compressed</p><a href="#top">Back to sunrise</a></footer>
+  </div>
+</main>
+</body>
+</html>
